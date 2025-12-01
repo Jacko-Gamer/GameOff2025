@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbq044kfsebc0"]
+
+[ext_resource type="Script" uid="uid://bsevxswp1og7i" path="res://assets/scenes/hud.gd" id="1_3bobg"]
+[ext_resource type="FontFile" uid="uid://crgw8mjwkg8lm" path="res://assets/PixelColeco-4vJW.ttf" id="1_tdpgl"]
+
+[node name="HUD" type="Control"]
+z_index = 1000
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3bobg")
+
+[node name="HighScore" type="Label" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_right = 154.0
+offset_bottom = 29.0
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_tdpgl")
+theme_override_font_sizes/font_size = 21
+text = "Points: "
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 145.0
+offset_right = 63.0
+offset_bottom = 285.0
+
+[node name="Button" type="Button" parent="GridContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_tdpgl")
+theme_override_font_sizes/font_size = 21
+text = "SHOP"
+
+[node name="Button2" type="Button" parent="GridContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_tdpgl")
+theme_override_font_sizes/font_size = 21
+text = "BOX"
+
+[node name="Button3" type="Button" parent="GridContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_tdpgl")
+theme_override_font_sizes/font_size = 21
+text = "ARC"
+
+[node name="Button4" type="Button" parent="GridContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_tdpgl")
+theme_override_font_sizes/font_size = 21
+text = "BPM"
+
+[connection signal="pressed" from="GridContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="GridContainer/Button2" to="." method="_on_button_2_pressed"]
